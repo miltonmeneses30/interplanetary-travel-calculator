@@ -12,12 +12,12 @@ def get_valitate_velocity():
     """
     while True:
         try:
-            velocity = input("\nInput the velocity (put the unit in the final)\n ")
+            velocity = input("\nInput the velocity (put the unit in the final)\n ").replace(" ", "").replace("_", "")
 
             # from the input separates the speed and the unit
             result = re.match(r"(-?\d+(\.\d+)?)\s*(.*)", velocity)
-            speed = float(result.group(1).strip())
-            v_unit = result.group(3).strip().lower()
+            speed = float(result.group(1))
+            v_unit = result.group(3).lower()
 
             # converts the speed to m/s
             speed = convert.conversion(speed, v_unit)
@@ -32,8 +32,16 @@ def get_valitate_velocity():
                 print("If you want to get in your destination the velocity needs to be positive")
                 continue
 
+            elif speed > 299_792_458:
+                print("It is impossible to travel faster than light")
+                print("Didn't you study physics")
+                continue
+
             # shows the user the converted velocity in m/s
             print(f"{speed:.2f}", v_unit)
+
+            if speed == 299_792_458:
+                print("🤨\nI just wonder how would you travel at the speed of light.\n But OK.")
 
             return speed
 
