@@ -2,15 +2,13 @@ import conversions as convert
 import destinations as dest
 import validation as val
 import calculations as cal
-import re
 
 """
 Input: Velocity and Distance
 Output: Time
 """
 
-# TODO commit main.py and calculation.py name: "Setting time calculation"
-# TODO commit conversion.py name: "Time convertion"
+# TODO commit main.py conversion.py name: "Time convertion"
 # TODO commit main.py name: "Final Version"
 
 
@@ -36,8 +34,10 @@ print(f"{dest.destination[planetary_system][planet]["km"]} km")
 print(f"{distance} m\n")
 
 
+# calculates the time
+time = cal.get_time(speed, distance)
 
-#TODO outputs the time that the journey would take
-# print("Estimated travel time:")
-...
-# print("30 years, 340 days, 20 hours, 5 minutes and 43 seconds")
+print("Estimated travel time:")
+print(f"{time:.2f} seconds\n")
+
+# TODO outputs the time in this format: "30 years, 340 days, 20 hours, 5 minutes and 43 seconds"
