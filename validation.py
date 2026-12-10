@@ -1,0 +1,1 @@
+# TODO Take the validation methods in main.py and put all of them here so that main.py can look cleaner
