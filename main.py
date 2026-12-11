@@ -8,8 +8,7 @@ Input: Velocity and Distance
 Output: Time
 """
 
-# TODO commit main.py conversion.py name: "Time convertion"
-# TODO commit main.py name: "Final Version"
+# TODO prepare README.md
 
 
 # inputs for the velocity and valitates it
@@ -21,23 +20,24 @@ planetary_system = val.get_validate_planetary_system()
 # Inputs for the planet and valitates it
 planet = val.get_validate_planet(planetary_system)
 
-# Uses the selected planet to get the distance between it and our planet(Earth)
+# Uses the selected planet to get the distance between it and our planet(Earth) in meters
 distance = dest.destination[planetary_system][planet]["m"]
 
 # Shows the user the distance between the destination and our planet using different units
-print(f"\nThe distance from Earth to {planet} is:")
+print(f"\nThe distance from Earth to {planet} is approximately:")
 
-print(f"{dest.destination[planetary_system][planet]["ly"]} light-years")
-print(f"{dest.destination[planetary_system][planet]["AU"]} AU(Astronomical Units)")
-print(f"{dest.destination[planetary_system][planet]["mi"]} mi")
-print(f"{dest.destination[planetary_system][planet]["km"]} km")
-print(f"{distance} m\n")
+# TODO use a old function ...time, from that one game of typing to make this information display slowly to the user
+
+print(f" {dest.destination[planetary_system][planet]["ly"]:_} light-years")
+print(f" {dest.destination[planetary_system][planet]["AU"]:_.2f} AU(Astronomical Units)")
+print(f" {dest.destination[planetary_system][planet]["mi"]:_} mi")
+print(f" {dest.destination[planetary_system][planet]["km"]:_} km")
+print(f" {distance:_} m\n")
 
 
-# calculates the time
+# calculates the time using the speed(m/s) and the distance(m)
 time = cal.get_time(speed, distance)
 
+# output the time in this format: "30 years, 340 days, 20 hours, 5 minutes and 43 seconds"
 print("Estimated travel time:")
-print(f"{time:.2f} seconds\n")
-
-# TODO outputs the time in this format: "30 years, 340 days, 20 hours, 5 minutes and 43 seconds"
+print(convert.time_conversion(time))
