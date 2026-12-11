@@ -20,7 +20,7 @@ def get_valitate_velocity():
             v_unit = result.group(3).lower()
 
             # converts the speed to m/s
-            speed = convert.conversion(speed, v_unit)
+            speed = convert.speed_conversion(speed, v_unit)
             v_unit = "m/s"
 
             if speed is False:
@@ -44,6 +44,7 @@ def get_valitate_velocity():
                 print("🤨\nI just wonder how would you travel at the speed of light.\n But OK.")
 
             return speed
+
 
         except ValueError:
             # if float() contain as argument a word, it raises a ValueError
@@ -77,6 +78,7 @@ def get_validate_planetary_system():
         if planetary_system not in dest.destination:
             print("Planetary System not found")
             continue
+
 
 
 def get_validate_planet(planetary_system):
