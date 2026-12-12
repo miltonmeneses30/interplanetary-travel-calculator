@@ -3,16 +3,19 @@ import destinations as dest
 import re
 
 
-def get_valitate_velocity():
+def get_validate_velocity():
     """
     Validates the inputed velocity, and continues prompting the user until he inputs a valid velocity
     result.group(1) = speed
-    result.group(3) = contains the decimal part(if the number have)
+    result.group(2) = contains the decimal part(if the number have)
     result.group(3) = unit
     """
     while True:
         try:
             velocity = input("\nInput the velocity (put the unit in the final)\n ").replace(" ", "").replace("_", "")
+            if not velocity:
+                print("No input detected. Please enter a velocity (e.g. 300 km/h).")
+                continue
 
             # from the input separates the speed and the unit
             result = re.match(r"(-?\d+(\.\d+)?)\s*(.*)", velocity)
@@ -41,7 +44,7 @@ def get_valitate_velocity():
             print(f"{speed:.2f}", v_unit)
 
             if speed == 299_792_458:
-                print("🤨\nI just wonder how would you travel at the speed of light.\n But OK.")
+                print("An object with mass can't reach the light speed")
 
             return speed
 
@@ -52,7 +55,7 @@ def get_valitate_velocity():
             continue
 
         except AttributeError:
-            # if the inputed velocity have letters in the begining, re.match will raise an AttributeError 
+            # if the inputed velocity have letters in the begining, re.match() will give None, and result.group() will raise an AttributeError
             print("Please input clearly the velocity (without leading words)")
             continue
 
