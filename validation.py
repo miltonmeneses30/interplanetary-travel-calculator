@@ -1,3 +1,7 @@
+# Interplanetary Travel Calculator
+# Copyright (C) 2026 miltonmeneses30
+# Licensed under GNU GPL v3.0. See the LICENSE file for details.
+
 import conversions as convert
 import destinations as dest
 import re
@@ -5,7 +9,7 @@ import re
 
 def get_validate_velocity():
     """
-    Validates the inputed velocity, and continues prompting the user until he inputs a valid velocity
+    Validates the inputted velocity, and continues prompting the user until he inputs a valid velocity
     result.group(1) = speed
     result.group(2) = contains the decimal part(if the number have)
     result.group(3) = unit
@@ -55,7 +59,7 @@ def get_validate_velocity():
             continue
 
         except AttributeError:
-            # if the inputed velocity have letters in the begining, re.match() will give None, and result.group() will raise an AttributeError
+            # if the inputted velocity have letters in the beginning, re.match() will give None, and result.group() will raise an AttributeError
             print("Please input clearly the velocity (without leading words)")
             continue
 
@@ -64,8 +68,8 @@ def get_validate_velocity():
 
 def get_validate_planetary_system():
     """
-        Validates the inputed planetary system, and continues prompting the user until he inputs a valid planetary system.
-        It works by converting the inputed planetary system
+        Validates the inputted planetary system, and continues prompting the user until he inputs a valid planetary system.
+        It works by converting the inputted planetary system
     and every planetary system of the dictionary dest.destination to lowercase.
         So that we can viably check if it exists in the dictionary dest.destination
     and also putting the name in the right case(whether it should be capitalized or all upper case).
@@ -86,8 +90,8 @@ def get_validate_planetary_system():
 
 def get_validate_planet(planetary_system):
     """
-        Validates the inputed planet, and continues prompting the user until he inputs a valid planet.
-        It works by converting the inputed planet
+        Validates the inputted planet, and continues prompting the user until he inputs a valid planet.
+        It works by converting the inputted planet
     and every planet of the dictionary dest.destination to lowercase.
         So that we can viably check if it exists in the dictionary dest.destination
     and also putting the name in the right case(whether it should be capitalized or all upper case).
@@ -96,7 +100,7 @@ def get_validate_planet(planetary_system):
     while True:
         planet = input(f"\nWhat is your destination in the {planetary_system}?\n ")
 
-        # substitutes the probably bad writen input by the write writing
+        # substitutes the probably bad written input by the write writing
         for destine in dest.destination[planetary_system].keys():
             if destine.lower() == planet.lower():
                 return destine

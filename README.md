@@ -91,7 +91,7 @@ These estimates are based on planetary orbital geometry. Orbital parameters such
 
 For the exoplanetary systems, the estimated distance is calculated by adding the distance from Earth to the host star to the planet's semi-major axis:
 
-Distância Terra-planeta ≈ Distância Terra-estrela + Distância média do planeta à sua estrela
+Earth-to-planet distance ≈ Earth-to-star distance + Planet's average distance from its host sta
 
 
 The host-star distance is converted into astronomical units before adding the planet's orbital semi-major axis.
@@ -124,3 +124,8 @@ Consequently, the calculated travel times are theoretical estimates and should n
 - [NASA Exoplanet Archive — Proxima Centauri](https://exoplanetarchive.ipac.caltech.edu/overview/Proxima)
 - [NASA Exoplanet Archive — Kepler-11](https://exoplanetarchive.ipac.caltech.edu/overview/kepler11)
 - [NASA Exoplanet Archive — 55 Cancri](https://exoplanetarchive.ipac.caltech.edu/overview/55%20cancri%20e)
+
+## License
+
+GNU General Public License v3.0 (GPL-3.0).
+See the LICENSE file for details.

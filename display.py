@@ -1,3 +1,7 @@
+# Interplanetary Travel Calculator
+# Copyright (C) 2026 miltonmeneses30
+# Licensed under GNU GPL v3.0. See the LICENSE file for details.
+
 """
 This file contains functions responsible for displaying information in the terminal.
 """
