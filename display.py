@@ -21,6 +21,9 @@ def slow_print(delay_seconds):
 
 
 def display_destination(destination, planet):
+    """
+    Displays the destination in different units
+    """
     message_unit = {
             "light-years" : "ly",
             "AU(Astronomical Units)" : "AU",
@@ -40,3 +43,14 @@ def display_destination(destination, planet):
 
     print()
     time.sleep(5)
+
+
+
+def display_time(time):
+    """
+    displays the given time (already separated in years, days, hours, minutes and seconds)
+    and displays it in one string
+    """
+    years, days, hours, minutes, seconds = time
+
+    print(f"{years:.0f} years, {days:.0f} days, {hours:.0f} hours, {minutes:.0f} minutes, {seconds:.2f} seconds\n")

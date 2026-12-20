@@ -2,7 +2,7 @@ from math import modf
 
 """
 This file is responsible for converting the velocity from every unit to meters
-and also have a function, time_convesion, that converts the time
+and also have a function, time_conversion, that converts the time
 """
 
 def speed_conversion(speed, unit):
@@ -26,7 +26,7 @@ def speed_conversion(speed, unit):
 
 def time_conversion(seconds):
     """
-    Converts seconds into the folowing scheme: years, days, hours, minutes and seconds
+    Converts seconds into the following scheme: years, days, hours, minutes and seconds
     """
 
     units = {
@@ -56,7 +56,7 @@ def time_conversion(seconds):
     hours = units["Hour"]
     minutes = units["Min"]
 
-    return f"{years:.0f} years, {days:.0f} days, {hours:.0f} hours, {minutes:.0f} minutes, {seconds:.2f} seconds\n"
+    return (years, days, hours, minutes, seconds)
         
 
 
